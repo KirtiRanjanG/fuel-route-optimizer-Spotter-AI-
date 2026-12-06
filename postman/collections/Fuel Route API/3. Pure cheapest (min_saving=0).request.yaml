@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{base}}/api/route/?include_geometry=false&start=Seattle,%20WA&finish=Miami,%20FL&min_saving=0"
+method: GET
+queryParams:
+  include_geometry: "false"
+  start: Seattle,%20WA
+  finish: Miami,%20FL
+  min_saving: "0"
+order: 3000

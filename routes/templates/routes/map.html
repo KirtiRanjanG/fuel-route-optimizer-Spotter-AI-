@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Route Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; }
+  #map { height: 100%; }
+  .panel { position: absolute; z-index: 1000; top: 12px; right: 12px; max-width: 280px;
+           background: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 2px 10px #0004; }
+  .panel p { margin: 4px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+{% if error %}
+  <p style="padding:20px">{{ error }}</p>
+{% else %}
+  <div id="map"></div>
+  <div class="panel" id="panel"></div>
+  {{ plan|json_script:"plan" }}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const plan = JSON.parse(document.getElementById("plan").textContent);
+    const map = L.map("map");
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+    const line = L.geoJSON(plan.route_geojson, { style: { color: "#2563eb", weight: 5 } }).addTo(map);
+    map.fitBounds(line.getBounds(), { padding: [30, 30] });
+
+    const text = (lines) => {          // textContent keeps data from being read as HTML
+      const box = document.createElement("div");
+      lines.forEach((t) => { const p = document.createElement("p"); p.textContent = t; box.append(p); });
+      return box;
+    };
+    const pin = (point, label, colour) => L.circleMarker([point.lat, point.lng],
+      { radius: 9, color: "#fff", weight: 2, fillColor: colour, fillOpacity: 1 })
+      .addTo(map).bindPopup(label);
+
+    pin(plan.start, text(["Start: " + plan.start.label]), "#16a34a");
+    pin(plan.finish, text(["Finish: " + plan.finish.label]), "#111827");
+    plan.fuel_stops.forEach((s) => pin(s, text([
+      `Stop ${s.stop}: ${s.name}`, `${s.address}, ${s.city}, ${s.state}`,
+      `Mile ${s.mile_marker}`, `${s.gallons} gal at $${s.price_per_gallon} = $${s.cost}`,
+    ]), "#dc2626").bindTooltip(String(s.stop), { permanent: true, direction: "top" }));
+
+    const t = plan.summary;
+    document.getElementById("panel").append(text([
+      `${plan.start.label} → ${plan.finish.label}`, `Distance: ${t.distance_miles} miles`,
+      `Fuel: ${t.total_gallons} gallons`, `Total cost: $${t.total_fuel_cost_usd}`,
+      `Fuel stops: ${t.number_of_fuel_stops} (click red pins)`,
+    ]));
+  </script>
+{% endif %}
+</body>
+</html>

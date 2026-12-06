@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base}}/api/route/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "start": "Dallas, TX",
+      "finish": "Denver, CO"
+    }
+order: 4000

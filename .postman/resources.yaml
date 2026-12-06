@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 05cb93ec-c87e-4429-832c-c5a93840b5c3
+
+localResources:
+  collections:
+    - ../postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/Fuel Route API: 01f29251-b0b2-46c3-9a2e-edbc4e8e10fe

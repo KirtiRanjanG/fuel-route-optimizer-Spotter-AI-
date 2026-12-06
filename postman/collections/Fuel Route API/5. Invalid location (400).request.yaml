@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base}}/api/route/?include_geometry=false&start=London,%20UK&finish=Chicago,%20IL"
+method: GET
+queryParams:
+  include_geometry: "false"
+  start: London,%20UK
+  finish: Chicago,%20IL
+order: 5000

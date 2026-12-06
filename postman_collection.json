@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "Fuel Route API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. New York to Chicago",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/route/?include_geometry=false&start=New%20York,%20NY&finish=Chicago,%20IL"
+      }
+    },
+    {
+      "name": "2. Coast to coast (multiple stops)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/route/?include_geometry=false&start=Seattle,%20WA&finish=Miami,%20FL"
+      }
+    },
+    {
+      "name": "3. Pure cheapest (min_saving=0)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/route/?include_geometry=false&start=Seattle,%20WA&finish=Miami,%20FL&min_saving=0"
+      }
+    },
+    {
+      "name": "4. POST with route geometry",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/route/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"finish\": \"Denver, CO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Invalid location (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/route/?include_geometry=false&start=London,%20UK&finish=Chicago,%20IL"
+      }
+    }
+  ]
+}
